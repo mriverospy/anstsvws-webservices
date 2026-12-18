@@ -95,6 +95,7 @@ public class ResultadoPsicofisicoServiceImpl implements ResultadoPsicofisicoServ
     private final NombreUbicacionService nombreUbicacionService;
     /** Verifica el codigo de categoria de licencia contra la tabla categoria_licencia. */
     private final CategoriaLicenciaValidacionService categoriaLicenciaValidacionService;
+    private final py.gov.mitic.antsv.service.NacionalidadValidacionService nacionalidadValidacionService;
     /** Verifica la firma embebida en el PDF: presencia, integridad y cadena de confianza. */
     private final FirmaPdfValidacionService firmaPdfValidacionService;
 
@@ -130,6 +131,9 @@ public class ResultadoPsicofisicoServiceImpl implements ResultadoPsicofisicoServ
             // validador (" par " -> "PAR"), no el texto tal como llego.
             request.setCodigoCategoriaLicencia(
                     categoriaLicenciaValidacionService.validar(request.getCodigoCategoriaLicencia()));
+
+            request.setEvaluadoNacionalidad(
+                    nacionalidadValidacionService.validar(request.getEvaluadoNacionalidad()));
 
             ResultadoAptitudPsicofisica entidad = mapper.aEntidad(request);
             entidad.setFechaHoraRecepcion(FechaUtil.ahora());
@@ -296,7 +300,7 @@ public class ResultadoPsicofisicoServiceImpl implements ResultadoPsicofisicoServ
             // Corre antes del save(): un rechazo aca no deja nada grabado.
             FirmaPdfInfo firma = firmaPdfValidacionService.verificar(contenido);
             firmado = firma.firmado();
-            if (propiedades.exigirPdfFirmado() && !firmado) {
+            if (!firmado) {
                 throw new NegocioException(
                         "El PDF del resultado no tiene una firma electronica embebida");
             }

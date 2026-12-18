@@ -6,9 +6,11 @@ import org.mapstruct.ReportingPolicy;
 import py.gov.mitic.antsv.dto.CiudadResponseDTO;
 import py.gov.mitic.antsv.dto.DepartamentoResponseDTO;
 import py.gov.mitic.antsv.dto.PaisResponseDTO;
+import py.gov.mitic.antsv.dto.NacionalidadResponseDTO;
 import py.gov.mitic.antsv.model.Ciudad;
 import py.gov.mitic.antsv.model.Departamento;
 import py.gov.mitic.antsv.model.Pais;
+import py.gov.mitic.antsv.model.Nacionalidad;
 
 import java.util.List;
 
@@ -25,6 +27,12 @@ public interface UbicacionMapper {
     PaisResponseDTO aDto(Pais entidad);
 
     List<PaisResponseDTO> aDtoPaises(List<Pais> entidades);
+
+    @Mapping(source = "pais.idPais", target = "idPais")
+    @Mapping(source = "pais.descripcion", target = "descripcionPais")
+    NacionalidadResponseDTO aDto(Nacionalidad entidad);
+
+    List<NacionalidadResponseDTO> aDtoNacionalidades(List<Nacionalidad> entidades);
 
     @Mapping(source = "pais.idPais", target = "idPais")
     @Mapping(source = "pais.descripcion", target = "descripcionPais")

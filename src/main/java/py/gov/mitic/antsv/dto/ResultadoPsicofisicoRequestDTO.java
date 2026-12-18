@@ -138,34 +138,31 @@ public class ResultadoPsicofisicoRequestDTO implements Serializable, UbicacionVa
             example = "F", requiredMode = Schema.RequiredMode.REQUIRED)
     private SexoEnum evaluadoSexo;
 
+    @NotNull(message = "La fecha de nacimiento del evaluado es obligatoria")
     @Past(message = "La fecha de nacimiento debe ser anterior a hoy")
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
-    @Schema(description = "RF.OT7.3. Fecha de nacimiento del evaluado", example = "1990-04-17")
+    @Schema(description = "RF.OT7.3. Fecha de nacimiento del evaluado", example = "1990-04-17", requiredMode = Schema.RequiredMode.REQUIRED)
     private LocalDate evaluadoFechaNacimiento;
 
+    @NotBlank(message = "La nacionalidad del evaluado es obligatoria")
     @Size(max = 60, message = "La nacionalidad no puede superar los {max} caracteres")
-    @Schema(description = "RF.OT7.3. Nacionalidad del evaluado", example = "PARAGUAYA")
+    @Schema(description = "RF.OT7.3. Descripcion de una nacionalidad activa del catalogo GET /api/v1/ubicaciones/nacionalidades", example = "PARAGUAYA", requiredMode = Schema.RequiredMode.REQUIRED)
     private String evaluadoNacionalidad;
 
     // ------------------------------------------------------------------
     // Datos 8 y 9: domicilio de la persona evaluada
     // ------------------------------------------------------------------
 
-    // Opcionales: si se envia uno hay que enviar el otro, porque el codigo de
-    // distrito solo es unico dentro de su departamento. Esa regla y la existencia
-    // de ambos codigos en el catalogo las verifica UbicacionValidacionService.
-    // El "^$|" del patron acepta la cadena vacia como equivalente a no enviado.
-
-    @Pattern(regexp = "^$|^\\d{1,10}$", message = "El codigo de departamento debe ser numerico")
-    @Schema(description = "Dato 8. Codigo unico del departamento del domicilio de la persona evaluada. "
-            + "Opcional, pero si se envia debe venir acompaniado del distrito y existir en el catalogo",
-            example = "11")
+    @NotBlank(message = "El codigo de departamento del evaluado es obligatorio")
+    @Pattern(regexp = "^\\d{1,10}$", message = "El codigo de departamento debe ser numerico")
+    @Schema(description = "Dato 8. Codigo del departamento del domicilio del evaluado",
+            example = "11", requiredMode = Schema.RequiredMode.REQUIRED)
     private String codigoDepartamento;
 
-    @Pattern(regexp = "^$|^\\d{1,10}$", message = "El codigo de distrito debe ser numerico")
-    @Schema(description = "Dato 9. Codigo unico del distrito del domicilio de la persona evaluada. "
-            + "Opcional, pero si se envia debe venir acompaniado del departamento y existir en el catalogo",
-            example = "1101")
+    @NotBlank(message = "El codigo de distrito del evaluado es obligatorio")
+    @Pattern(regexp = "^\\d{1,10}$", message = "El codigo de distrito debe ser numerico")
+    @Schema(description = "Dato 9. Codigo del distrito del domicilio del evaluado",
+            example = "1101", requiredMode = Schema.RequiredMode.REQUIRED)
     private String codigoDistrito;
 
     // ------------------------------------------------------------------
@@ -278,10 +275,11 @@ public class ResultadoPsicofisicoRequestDTO implements Serializable, UbicacionVa
             example = "RP-12345", requiredMode = Schema.RequiredMode.REQUIRED)
     private String medicoRegistroProfesional;
 
+    @NotBlank(message = "La URL del documento es obligatoria")
     @Size(max = 500, message = "La URL del documento no puede superar los {max} caracteres")
     @Pattern(regexp = "^$|^https://.+", message = "La URL del documento debe usar HTTPS")
     @Schema(description = "RF.OT7.3. Ubicacion en linea del documento firmado, destino del codigo QR",
-            example = "https://epsm.example.py/examenes/EPSM001-2026-0000123.pdf")
+            example = "https://epsm.example.py/examenes/EPSM001-2026-0000123.pdf", requiredMode = Schema.RequiredMode.REQUIRED)
     private String urlDocumento;
 
     // ------------------------------------------------------------------
@@ -295,15 +293,18 @@ public class ResultadoPsicofisicoRequestDTO implements Serializable, UbicacionVa
     private ArchivoAdjuntoDTO pdfResultado;
 
     @Valid
-    @Schema(description = "RF.OT7.3. Fotografia del evaluado, opcional")
+    @NotNull(message = "Fotografia del evaluado es obligatoria")
+    @Schema(description = "RF.OT7.3. Fotografia del evaluado", requiredMode = Schema.RequiredMode.REQUIRED)
     private ArchivoAdjuntoDTO fotografiaEvaluado;
 
     @Valid
-    @Schema(description = "RF.OT7.3. Firma del evaluado, opcional")
+    @NotNull(message = "Firma del evaluado es obligatoria")
+    @Schema(description = "RF.OT7.3. Firma del evaluado", requiredMode = Schema.RequiredMode.REQUIRED)
     private ArchivoAdjuntoDTO firmaEvaluado;
 
     @Valid
-    @Schema(description = "RF.OT7.3. Firma del evaluador, opcional")
+    @NotNull(message = "Firma del evaluador es obligatoria")
+    @Schema(description = "RF.OT7.3. Firma del evaluador", requiredMode = Schema.RequiredMode.REQUIRED)
     private ArchivoAdjuntoDTO firmaEvaluador;
 	
 	// ------------------------------------------------------------------

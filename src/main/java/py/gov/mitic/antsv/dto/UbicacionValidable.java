@@ -11,10 +11,10 @@ package py.gov.mitic.antsv.dto;
  */
 public interface UbicacionValidable {
 
-    /** Dato 8. Departamento del domicilio del evaluado. Opcional. */
+    /** Dato 8. Departamento del domicilio del evaluado. Obligatorio en la recepcion de resultados. */
     String getCodigoDepartamento();
 
-    /** Dato 9. Distrito del domicilio del evaluado. Opcional. */
+    /** Dato 9. Distrito del domicilio del evaluado. Obligatorio en la recepcion de resultados. */
     String getCodigoDistrito();
 
     /** RF.OT7.3. Departamento donde opera el equipo. Obligatorio. */

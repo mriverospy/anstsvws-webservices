@@ -64,6 +64,7 @@ class ResultadoPsicofisicoServiceImplTest {
     @Mock private NombreUbicacionService nombreUbicacionService;
     @Mock private CategoriaLicenciaValidacionService categoriaLicenciaValidacionService;
     @Mock private FirmaPdfValidacionService firmaPdfValidacionService;
+    @Mock private NacionalidadValidacionService nacionalidadValidacionService;
 
     private ResultadoPsicofisicoServiceImpl service;
 
@@ -76,7 +77,7 @@ class ResultadoPsicofisicoServiceImplTest {
                 resultadoRepository, documentoRepository, usuarioRepository,
                 mapper, logTransmisionService, propiedades, alcanceEpsm,
                 ubicacionValidacionService, nombreUbicacionService,
-                categoriaLicenciaValidacionService, firmaPdfValidacionService);
+                categoriaLicenciaValidacionService, nacionalidadValidacionService, firmaPdfValidacionService);
 
         // El mapper mock devolveria null y recibir() cortaria con NPE antes de llegar
         // a los adjuntos: por defecto devuelve una entidad vacia.

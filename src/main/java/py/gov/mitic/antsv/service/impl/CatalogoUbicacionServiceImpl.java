@@ -10,10 +10,12 @@ import py.gov.mitic.antsv.cache.CacheNames;
 import py.gov.mitic.antsv.dto.CiudadResponseDTO;
 import py.gov.mitic.antsv.dto.DepartamentoResponseDTO;
 import py.gov.mitic.antsv.dto.PaisResponseDTO;
+import py.gov.mitic.antsv.dto.NacionalidadResponseDTO;
 import py.gov.mitic.antsv.mapper.UbicacionMapper;
 import py.gov.mitic.antsv.repository.CiudadRepository;
 import py.gov.mitic.antsv.repository.DepartamentoRepository;
 import py.gov.mitic.antsv.repository.PaisRepository;
+import py.gov.mitic.antsv.repository.NacionalidadRepository;
 import py.gov.mitic.antsv.service.CatalogoUbicacionService;
 import py.gov.mitic.antsv.util.CodigoUbicacionUtil;
 
@@ -31,6 +33,7 @@ import java.util.Set;
 public class CatalogoUbicacionServiceImpl implements CatalogoUbicacionService {
 
     private final PaisRepository paisRepository;
+    private final NacionalidadRepository nacionalidadRepository;
     private final DepartamentoRepository departamentoRepository;
     private final CiudadRepository ciudadRepository;
     private final UbicacionMapper ubicacionMapper;
@@ -39,6 +42,12 @@ public class CatalogoUbicacionServiceImpl implements CatalogoUbicacionService {
     @Cacheable(value = CacheNames.UBICACIONES, key = "'paises'")
     public List<PaisResponseDTO> listarPaises() {
         return ubicacionMapper.aDtoPaises(paisRepository.findAllByOrderByDescripcionAsc());
+    }
+
+    @Override
+    @Cacheable(value = CacheNames.UBICACIONES, key = "'nacionalidades'")
+    public List<NacionalidadResponseDTO> listarNacionalidades() {
+        return ubicacionMapper.aDtoNacionalidades(nacionalidadRepository.findAllByActivoTrueOrderByDescripcionAsc());
     }
 
     @Override

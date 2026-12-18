@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 import py.gov.mitic.antsv.dto.CiudadResponseDTO;
 import py.gov.mitic.antsv.dto.DepartamentoResponseDTO;
 import py.gov.mitic.antsv.dto.PaisResponseDTO;
+import py.gov.mitic.antsv.dto.NacionalidadResponseDTO;
 import py.gov.mitic.antsv.dto.common.ApiResponse;
 import py.gov.mitic.antsv.service.CatalogoUbicacionService;
 
@@ -45,6 +46,14 @@ public class UbicacionController {
     @Operation(summary = "Listar paises")
     public ResponseEntity<ApiResponse<List<PaisResponseDTO>>> listarPaises() {
         return ResponseEntity.ok(ApiResponse.ok(catalogoUbicacionService.listarPaises()));
+    }
+
+    @GetMapping("/nacionalidades")
+    @Operation(summary = "Listar nacionalidades vigentes",
+            description = "Devuelve el identificador, la descripcion y el pais de cada nacionalidad activa. "
+                    + "La descripcion es el valor que se envia en evaluadoNacionalidad.")
+    public ResponseEntity<ApiResponse<List<NacionalidadResponseDTO>>> listarNacionalidades() {
+        return ResponseEntity.ok(ApiResponse.ok(catalogoUbicacionService.listarNacionalidades()));
     }
 
     @GetMapping("/departamentos")

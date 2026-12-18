@@ -3,6 +3,7 @@ package py.gov.mitic.antsv.service;
 import py.gov.mitic.antsv.dto.CiudadResponseDTO;
 import py.gov.mitic.antsv.dto.DepartamentoResponseDTO;
 import py.gov.mitic.antsv.dto.PaisResponseDTO;
+import py.gov.mitic.antsv.dto.NacionalidadResponseDTO;
 import py.gov.mitic.antsv.util.CodigoUbicacionUtil;
 
 import java.io.Serializable;
@@ -22,6 +23,8 @@ import java.util.Set;
 public interface CatalogoUbicacionService {
 
     List<PaisResponseDTO> listarPaises();
+
+    List<NacionalidadResponseDTO> listarNacionalidades();
 
     /** @param idPais opcional; si es nulo devuelve todos los departamentos. */
     List<DepartamentoResponseDTO> listarDepartamentos(Integer idPais);
