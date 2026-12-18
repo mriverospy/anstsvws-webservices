@@ -1,2 +1,5 @@
 *.properties
 flyway.conf
+
+# Salida de compilacion de Maven
+target/

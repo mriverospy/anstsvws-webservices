@@ -1,7 +1,0 @@
-py/gov/mitic/antsv/service/UsuarioAdminServiceImplTest.class
-py/gov/mitic/antsv/security/JwtTokenProviderTest.class
-py/gov/mitic/antsv/service/impl/FirmaPdfValidacionServiceImplTest.class
-py/gov/mitic/antsv/AntsvApplicationTests.class
-py/gov/mitic/antsv/service/ResultadoPsicofisicoServiceImplTest.class
-py/gov/mitic/antsv/service/UbicacionValidacionServiceImplTest.class
-py/gov/mitic/antsv/service/CategoriaLicenciaValidacionServiceImplTest.class
