@@ -1,0 +1,7 @@
+/media/mriveros/ab13a732-d3dd-4469-984f-61e1f2c9569c/ghdev/antsv-ws/antsvws-webservices/src/test/java/py/gov/mitic/antsv/AntsvApplicationTests.java
+/media/mriveros/ab13a732-d3dd-4469-984f-61e1f2c9569c/ghdev/antsv-ws/antsvws-webservices/src/test/java/py/gov/mitic/antsv/security/JwtTokenProviderTest.java
+/media/mriveros/ab13a732-d3dd-4469-984f-61e1f2c9569c/ghdev/antsv-ws/antsvws-webservices/src/test/java/py/gov/mitic/antsv/service/CategoriaLicenciaValidacionServiceImplTest.java
+/media/mriveros/ab13a732-d3dd-4469-984f-61e1f2c9569c/ghdev/antsv-ws/antsvws-webservices/src/test/java/py/gov/mitic/antsv/service/ResultadoPsicofisicoServiceImplTest.java
+/media/mriveros/ab13a732-d3dd-4469-984f-61e1f2c9569c/ghdev/antsv-ws/antsvws-webservices/src/test/java/py/gov/mitic/antsv/service/UbicacionValidacionServiceImplTest.java
+/media/mriveros/ab13a732-d3dd-4469-984f-61e1f2c9569c/ghdev/antsv-ws/antsvws-webservices/src/test/java/py/gov/mitic/antsv/service/UsuarioAdminServiceImplTest.java
+/media/mriveros/ab13a732-d3dd-4469-984f-61e1f2c9569c/ghdev/antsv-ws/antsvws-webservices/src/test/java/py/gov/mitic/antsv/service/impl/FirmaPdfValidacionServiceImplTest.java
